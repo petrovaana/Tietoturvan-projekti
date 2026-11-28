@@ -36,8 +36,12 @@ The figure flaw-A09-after shows that after fixing the vulnerability, the log con
 
 ## A05 Injection
 
+Injection is a vulnerability where a user's text ends up as a part of the code. The database then executes the user's input as part of the SQL query.
 
+In this application the vulnerability can be found in the views.py file. The function user_task_list() uses raw SQL instead of ORM, which leads to an injection vulnerability because the search term is inserted directly into SQL string. When a user inserts "x' OR '1'='1' --" into the search, the text is executed as a part of the code, and the search exposes every user's to-do -list as shown in the figure flaw-A05-before.png.  
 
 How to fix it?
 
+The views.py file contains also a commented out fix for the vulnerability. The main issue with the raw SQL is that database cannot recognize which part of the string is a user's input. The fix replaces the raw SQL with Django's ORM. ORM fixes this issue by first defining the structure of the query and then filling in the parameters as plain data.
 
+With the same input "x' OR '1'='1' --", the SQL query stays the same, and the application searches for a task that contains that string as text. An attacker cannot inject their own malicious code as part of the SQL query. This can be seen in figure flaw-A05-after.png. (The list is empty since there are no tasks containing "x' OR '1'='1' --".)
