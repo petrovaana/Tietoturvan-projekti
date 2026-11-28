@@ -34,9 +34,9 @@ How to fix it?
 
 The figure flaw-A09-after shows that after fixing the vulnerability, the log contains a new row with task_id and actor_id showing that user 3 deleted a task 4. The vulnerability and it's fix can be found in the files views.py and settings.py. In the file views.py function delete_task does not log anything. The fix imports logging, creates a logbook, and logger.info(...) writes the information about user and which task did user delete. The file settings.py contains a LOGGING block that tells Django where the message needs to be written. 
 
-## A10 Mishandling of Exceptional Conditions
+## A05 Injection
 
-Mishandling of exceptional conditions is a vulnerability where the application does not know how to handle unexpected situations, such as invalid input. This can lead to the application crashing or revealing internal information.
+
 
 How to fix it?
 

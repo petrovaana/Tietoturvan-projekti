@@ -1,5 +1,10 @@
 <h1>{{ list_owner.get_username }}'s To Do list</h1>
 
+<form method="get">
+  <input type="search" name="q" placeholder="Search tasks">
+  <button type="submit">Search</button>
+</form>
+
 <ul>
   {% for task in tasks %}
     <li>

@@ -23,7 +23,16 @@ def user_task_list(request, user_id):
     #if user_id != request.user.pk:
     #    raise Http404
 
-    tasks = Task.objects.filter(owner_id=user_id)
+    search = request.GET.get("q", "")
+    sql = (
+        f"""
+        SELECT * FROM {Task._meta.db_table}
+        WHERE owner_id = {user_id} AND name LIKE '%{search}%'
+        """
+    )
+    tasks = Task.objects.raw(sql)
+    #A05, Fix:
+    #tasks = Task.objects.filter(owner_id=user_id, name__icontains=search)
     return render(
         request,
         "tasks/task_list.html",
