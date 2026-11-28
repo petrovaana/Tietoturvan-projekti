@@ -30,9 +30,9 @@ def user_task_list(request, user_id):
         WHERE owner_id = {user_id} AND name LIKE '%{search}%'
         """
     )
-    #tasks = Task.objects.raw(sql)
+    tasks = Task.objects.raw(sql)
     #A05, Fix:
-    tasks = Task.objects.filter(owner_id=user_id, name__icontains=search)
+    #tasks = Task.objects.filter(owner_id=user_id, name__icontains=search)
     return render(
         request,
         "tasks/task_list.html",
