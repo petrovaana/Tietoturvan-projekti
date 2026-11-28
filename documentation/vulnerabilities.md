@@ -38,8 +38,6 @@ The figure flaw-A09-after shows that after fixing the vulnerability, the log con
 
 Mishandling of exceptional conditions is a vulnerability where the application does not know how to handle unexpected situations, such as invalid input. This can lead to the application crashing or revealing internal information.
 
-In the file views.py, the function create_task does not call form.is_valid() before saving the task. The method from.is_valid() checks that all of the submitted data is valid before the form is saved. In the figure flaw-A10-before, the task name field contains 3 spaces. Django strips spaces from the beginning and the end, leaving the field empty and the form invalid. However, the application attempts to save the data anyway and crashes with a ValueError. The DEBUG mode is enabled, and the error reveals details, such as server file paths. This is shown in the figure flaw-A10-before.
-
 How to fix it?
 
-The file views.py contains a commented-out fix for the vulnerability. The fix checks the form with form.is_valid() before saving it. In case of the input being invalid, the application informs the user with an error message and does not try to save the invalid input. The application does not crash anymore, but returns a HTTP 400 response instead.
+
